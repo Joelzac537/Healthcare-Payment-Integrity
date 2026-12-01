@@ -1,0 +1,48 @@
+models:
+  - name: stg_part_d_prescribers
+    description: >
+      Cleaned Medicare Part D prescriber summary, data year 2024, MA and FL only.
+      One row per prescriber (NPI). Filtered to individuals; numbers cast to
+      proper types, CMS-suppressed values kept as null.
+    columns:
+      - name: npi
+        description: >
+          National Provider Identifier, unique per row.
+        data_tests:
+        - unique
+        - not_null
+          
+      - name: state
+        description: >
+          Prescriber's state; limited to MA and FL by the extract.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments: 
+                values: ['MA','FL']
+
+      - name: entity_code
+        description: >
+          CMS entity code; I = individual. Filtered to individuals in this model.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['I']
+
+      - name: total_claims
+        description: >
+          Total Part D claims in 2024, including refills.
+        data_tests:
+          - not_null
+      
+      - name: total_drug_cost
+        description: >
+          Total Part D drug cost in 2024 (USD, 2 decimals).
+        data_tests:
+          - not_null
+
+      - name: total_beneficiaries
+        description: >
+          Number of unique Medicare beneficiaries. Null when CMS suppresses
+          counts under 11 for privacy (~10.7% of rows), so no not_null test.
