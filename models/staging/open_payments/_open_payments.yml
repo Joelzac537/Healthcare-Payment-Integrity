@@ -1,0 +1,52 @@
+models:
+  - name: stg_open_payments
+    description: >
+      Cleaned CMS Open Payments general payments, program year 2024, MA and FL
+      recipients. One row per payment. Teaching hospitals removed; physicians
+      and non-physician practitioners kept.
+    columns:
+      - name: record_id
+        description: Unique ID of each payment record.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: npi
+        description: >
+          Recipient's National Provider Identifier. Null for ~1,350 payments
+          where the source has no NPI; these can't be linked to a provider.
+
+      - name: payment_amount
+        description: Payment amount in USD (2 decimals).
+        data_tests:
+          - not_null
+
+      - name: payment_date
+        description: Date the payment was made.
+        data_tests:
+          - not_null
+
+      - name: recipient_type
+        description: Type of recipient; teaching hospitals are filtered out.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Covered Recipient Physician', 'Covered Recipient Non-Physician Practitioner']
+
+      - name: state
+        description: Recipient's state; limited to MA and FL by the extract.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['MA', 'FL']
+
+      - name: program_year
+        description: Year the payments were made.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['2024']
+                quote: False
