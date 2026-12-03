@@ -1,0 +1,42 @@
+models:
+  - name: stg_nppes_providers
+    description: >
+      Cleaned NPPES NPI registry snapshot (Nov 2026), MA and FL practice
+      locations, individuals only. One row per provider (NPI), with the
+      primary taxonomy resolved from the 15 taxonomy slots.
+    columns:
+      - name: npi
+        description: National Provider Identifier; unique per row.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: entity_type_code
+        description: NPPES entity type; 1 = individual. Filtered to individuals in this model.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['1']
+
+      - name: state
+        description: >
+          Practice location state; spelled-out names normalized to codes.
+          Limited to MA and FL by the extract.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['MA', 'FL']
+
+      - name: primary_taxonomy_code
+        description: >
+          Provider's primary specialty code (NUCC taxonomy), taken from the
+          slot flagged primary among the 15 taxonomy slots.
+        data_tests:
+          - not_null
+
+      - name: enumeration_date
+        description: Date the NPI was issued.
+        data_tests:
+          - not_null
