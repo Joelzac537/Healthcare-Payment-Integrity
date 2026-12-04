@@ -20,3 +20,36 @@ models:
         description: Number of Open Payments records for the provider.
         data_tests:
           - not_null
+
+
+  - name: int_billing_vs_peers
+    description: >
+      Part D prescribers with cost metrics compared against specialty peers.
+      One row per prescriber (NPI). Z-scores and percentiles are computed only
+      for prescribers with 50+ claims in specialties with 30+ eligible peers.
+    columns:
+      - name: npi
+        description: National Provider Identifier; one row per provider.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: is_eligible
+        description: True if the prescriber has at least 50 claims.
+        data_tests:
+          - not_null
+
+      - name: cost_per_claim
+        description: Total drug cost divided by total claims.
+        data_tests:
+          - not_null
+
+      - name: cost_per_claim_percentile
+        description: >
+          Percentile rank of cost per claim within the specialty (0 to 1).
+          Null for prescribers who aren't eligible for scoring.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 1
