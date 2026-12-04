@@ -1,0 +1,17 @@
+payment_nature,nature_group
+Food and Beverage,meals
+Travel and Lodging,travel
+Consulting Fee,speaking_consulting
+Honoraria,speaking_consulting
+Compensation for serving as faculty or as a speaker for a medical education program,speaking_consulting
+"Compensation for services other than consulting, including serving as faculty or as a speaker at a venue other than a continuing education program",speaking_consulting
+Education,education_grants
+Grant,education_grants
+Royalty or License,royalty_ownership
+Acquisitions,royalty_ownership
+Gift,other
+Entertainment,other
+Charitable Contribution,other
+Debt forgiveness,other
+Long term medical supply or device loan,other
+Space rental or facility fees (teaching hospital only),other
