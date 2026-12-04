@@ -1,0 +1,22 @@
+models:
+  - name: int_payments_per_provider
+    description: >
+      Open Payments aggregated to one row per provider (NPI): total dollars,
+      payment counts, number of paying companies, ownership interest, and
+      first/last payment dates. Payments without an NPI are excluded.
+    columns:
+      - name: npi
+        description: National Provider Identifier; one row per provider.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: total_payment_amount
+        description: Sum of all industry payments to the provider in 2024 (USD).
+        data_tests:
+          - not_null
+
+      - name: payment_record_count
+        description: Number of Open Payments records for the provider.
+        data_tests:
+          - not_null
