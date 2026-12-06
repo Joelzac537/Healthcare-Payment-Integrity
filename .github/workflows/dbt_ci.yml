@@ -1,0 +1,33 @@
+name: dbt CI
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  dbt-build:
+    runs-on: ubuntu-latest
+    env:
+      GCP_KEYFILE_PATH: /tmp/gcp_key.json
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dbt
+        run: pip install dbt-bigquery
+
+      - name: Write the BigQuery key from the secret
+        env:
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+        run: printf '%s' "$GCP_SA_KEY" > /tmp/gcp_key.json
+
+      - name: Install packages
+        run: dbt deps --profiles-dir ci
+
+      - name: Build and test
+        run: dbt build --profiles-dir ci --target ci
