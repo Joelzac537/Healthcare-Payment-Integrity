@@ -1,0 +1,36 @@
+models:
+  - name: fct_provider_risk_score
+    description: >
+      One row per Part D prescriber (MA and FL, 2024) with a transparent 0-100
+      payment-integrity risk score built from three signals: industry money
+      (0-40, payment percentile), prescribing outlier (0-40, cost-per-claim
+      percentile within specialty), and federal exclusion (20 if on LEIE).
+      Scores prioritize review; they do not indicate wrongdoing.
+    columns:
+      - name: npi
+        description: National Provider Identifier; one row per prescriber.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: risk_score
+        description: Sum of money, prescribing, and exclusion points (0-100).
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 100
+
+      - name: risk_rank
+        description: Rank of the prescriber by risk score across MA and FL (1 = highest).
+        data_tests:
+          - not_null
+
+      - name: exclusion_points
+        description: 20 if the prescriber's NPI appears on the OIG exclusion list, else 0.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [0, 20]
+                quote: false

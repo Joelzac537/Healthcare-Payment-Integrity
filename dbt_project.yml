@@ -41,5 +41,5 @@ models:
     intermediate:
       +materialized: view
     marts:
-      +materialized: tables
+      +materialized: table
   
