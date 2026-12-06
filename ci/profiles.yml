@@ -1,0 +1,11 @@
+default:
+  target: ci
+  outputs:
+    ci:
+      type: bigquery
+      method: service-account
+      project: dbtlearn-507917
+      dataset: dbt_ci
+      keyfile: "{{ env_var('GCP_KEYFILE_PATH') }}"
+      location: US
+      threads: 4
